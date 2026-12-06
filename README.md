@@ -20,7 +20,7 @@ completed as part of Portfolio Building (B25CS0311).
 C Programming
 
 ## HackerRank Profile
-Add your HackerRank profile link here.
+[My HackerRank Profile](https://www.hackerrank.com/profile/sanvirshetty17)
 
 ## Skills Practiced
 - Arrays
