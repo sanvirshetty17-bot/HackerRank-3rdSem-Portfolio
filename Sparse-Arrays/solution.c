@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define SIZE 10007
+#define SIZE 2003
 
 struct Node {
     char str[21];
@@ -11,7 +11,7 @@ struct Node {
     struct Node *next;
 };
 
-struct Node *table[SIZE];
+struct Node *table[SIZE] = {NULL};
 
 int hash(char s[]) {
     unsigned long h = 0;
@@ -37,10 +37,12 @@ int main() {
         while (p != NULL && strcmp(p->str, s) != 0)
             p = p->next;
 
-        if (p != NULL)
+        if (p != NULL) {
             p->count++;
+        }
         else {
             p = malloc(sizeof(struct Node));
+
             strcpy(p->str, s);
             p->count = 1;
             p->next = table[index];
@@ -59,7 +61,20 @@ int main() {
         while (p != NULL && strcmp(p->str, s) != 0)
             p = p->next;
 
-        printf("%d\n", p == NULL ? 0 : p->count);
+        if (p == NULL)
+            printf("0\n");
+        else
+            printf("%d\n", p->count);
+    }
+
+    for (int i = 0; i < SIZE; i++) {
+        struct Node *p = table[i];
+
+        while (p != NULL) {
+            struct Node *temp = p;
+            p = p->next;
+            free(temp);
+        }
     }
 
     return 0;
